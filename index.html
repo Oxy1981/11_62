@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кросбраузерність веб-сайтів</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mu:#5b6275;--ac:#2f6df6;--ac2:#e8efff;--ok:#16874a;--okb:#e3f6ea;--bad:#c62f3b;--badb:#fdeaec;--bd:#d9dde8;--code:#eef0f6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141b;--card:#1c2030;--tx:#e8eaf2;--mu:#a0a7bd;--ac:#6b9bff;--ac2:#25304f;--ok:#4cd08a;--okb:#16301f;--bad:#ff7b86;--badb:#3a1c20;--bd:#333954;--code:#262b40;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141b;--card:#1c2030;--tx:#e8eaf2;--mu:#a0a7bd;--ac:#6b9bff;--ac2:#25304f;--ok:#4cd08a;--okb:#16301f;--bad:#ff7b86;--badb:#3a1c20;--bd:#333954;--code:#262b40;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:860px;margin:auto}
+h1{font-size:1.5rem;margin:0 0 4px}header p{margin:0;color:var(--mu)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;max-width:860px;margin:auto;padding:8px 16px;overflow-x:auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav button{flex:1;white-space:nowrap;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 12px;border-radius:10px;font:inherit;cursor:pointer}
+nav button.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+main{max-width:860px;margin:auto;padding:8px 16px 40px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+.card h2,.card h3{margin:0 0 8px}h2{font-size:1.2rem}h3{font-size:1.05rem}
+code,pre{background:var(--code);border-radius:6px;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
+code{padding:1px 5px}pre{padding:10px 12px;overflow-x:auto;margin:8px 0}pre code{padding:0;background:none}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:480px}th,td{border:1px solid var(--bd);padding:7px 9px;text-align:left;vertical-align:top;font-size:.93rem}th{background:var(--ac2)}
+.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:20px;padding:2px 10px;font-size:.8rem;margin:2px 4px 2px 0}
+.warn{border-left:4px solid #e0a100;background:var(--code);padding:8px 12px;border-radius:8px;margin:8px 0}
+details{margin-top:8px}summary{cursor:pointer;color:var(--ac);font-weight:600}
+.q{margin-bottom:8px}.pt{float:right;color:var(--mu);font-size:.85rem}
+label.o{display:block;padding:7px 10px;margin:5px 0;border:1px solid var(--bd);border-radius:9px;cursor:pointer}
+label.o input{margin-right:8px}label.o .c{white-space:pre;display:inline-block;vertical-align:top;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.row{display:flex;gap:10px;align-items:center;margin:6px 0;flex-wrap:wrap}.row span{flex:1 1 240px}
+select,input[type=text]{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);max-width:100%}
+ul.ord{list-style:none;padding:0;margin:6px 0}ul.ord li{display:flex;gap:6px;align-items:center;border:1px solid var(--bd);border-radius:9px;padding:6px 8px;margin:5px 0}
+ul.ord li code{flex:1;overflow-x:auto;white-space:nowrap}ul.ord button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:7px;padding:3px 9px;cursor:pointer}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;margin-top:6px}
+.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--bd);margin-left:8px}
+.task.ok{border-color:var(--ok);background:linear-gradient(var(--okb),var(--okb)) }
+.task.bad{border-color:var(--bad);background:linear-gradient(var(--badb),var(--badb))}
+.fb{margin-top:8px;font-size:.92rem;color:var(--mu)}.task.ok .fb::before{content:"✔ Вірно. ";color:var(--ok);font-weight:700}.task.bad .fb::before{content:"✘ Невірно. ";color:var(--bad);font-weight:700}
+.big{font-size:2.2rem;font-weight:800;color:var(--ac)}
+.bar{height:12px;border-radius:8px;background:var(--code);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ac)}
+fieldset{border:0;padding:0;margin:0}
+</style>
+</head>
+<body>
+<header><h1>Кросбраузерність веб-сайтів</h1><p>Вендорні префікси, reset.css та normalize.css · 11 клас</p></header>
+<nav id="nav"></nav>
+<main>
+
+<section id="s0" class="on">
+<div class="card"><h2>1. Поняття кросбраузерності та браузерних рушіїв</h2>
+<p><b>Кросбраузерність</b> — властивість сайту коректно відображатися й працювати в різних браузерах (Chrome, Firefox, Safari, Edge, Opera) та на різних платформах.</p>
+<div class="tw"><table><tr><th>Рушій</th><th>Браузери</th></tr>
+<tr><td>Blink</td><td>Google Chrome, Microsoft Edge, Opera</td></tr>
+<tr><td>Gecko</td><td>Mozilla Firefox</td></tr>
+<tr><td>WebKit</td><td>Apple Safari та всі браузери на iOS</td></tr></table></div>
+<h3 style="margin-top:12px">Чому виникають відмінності?</h3>
+<ul><li>Різні рушії по-різному інтерпретують нові властивості CSS3 і обчислюють розміри.</li>
+<li><b>User Agent Stylesheet</b> — вбудовані стилі: кожен браузер сам обирає <code>margin</code> для <code>&lt;h1&gt;</code>, <code>padding</code> для <code>&lt;ul&gt;</code>, вигляд <code>&lt;button&gt;</code>.</li>
+<li><b>Невалідний код</b> — незакриті теги чи помилки CSS браузери «виправляють» кожен по-своєму.</li></ul>
+<div class="warn"><b>CSS-хаки</b> — «брудні» прийоми з нестандартним синтаксисом, зрозумілим лише одному браузеру (особливо Internet Explorer). Сьогодні це погана практика: код стає невалідним і складним для підтримки.</div></div>
+
+<div class="card"><h2>2. Вендорні префікси</h2>
+<p>Коли розробники браузерів впроваджують властивість, яку W3C ще остаточно не затвердив, вони додають до назви <b>вендорний префікс</b>, щоб протестувати її без конфліктів.</p>
+<div class="tw"><table><tr><th>Префікс</th><th>Для кого</th></tr>
+<tr><td><code>-webkit-</code></td><td>WebKit і Blink: Chrome, Safari, нові Edge та Opera, iOS-браузери</td></tr>
+<tr><td><code>-moz-</code></td><td>Gecko (Mozilla Firefox)</td></tr>
+<tr><td><code>-o-</code></td><td>старі версії Opera (рушій Presto)</td></tr>
+<tr><td><code>-ms-</code></td><td>Internet Explorer та ранні версії Edge</td></tr></table></div>
+<pre><code>.box {
+    -webkit-border-radius: 12px; /* Chrome, Safari */
+    -moz-border-radius: 12px;    /* Firefox */
+    border-radius: 12px;         /* стандарт — завжди останній! */
+}
+.no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}</code></pre>
+<p><b>Порядок:</b> спочатку властивості з префіксами, наприкінці — стандартна: коли браузер почне підтримувати стандарт, він застосує саме її.</p>
+<p><b>Автоматизація.</b> Вручну префікси писати нераціонально. <b>Autoprefixer</b> (онлайн-сервіс або плагін редактора) сам аналізує CSS і додає потрібні префікси за базою підтримки <b>Can I Use</b>.</p></div>
+
+<div class="card"><h2>3. reset.css проти normalize.css</h2>
+<div class="tw"><table><tr><th></th><th>reset.css</th><th>normalize.css</th></tr>
+<tr><td>Автор</td><td>Ерік Мейєр</td><td>Ніколас Галлахер</td></tr>
+<tr><td>Мета</td><td>Повністю обнулити стилі браузера</td><td>Привести стандартні стилі до єдиного вигляду</td></tr>
+<tr><td>Результат</td><td>Усе — «чистий аркуш»: <code>margin</code>/<code>padding</code> = 0, без маркерів списків, <code>h1–h6</code> як звичайний текст</td><td>Корисне зберігається (<code>h1</code> великий і жирний, списки з маркерами), але однаково всюди; виправлені баги HTML5-елементів і форм</td></tr>
+<tr><td>Подальша робота</td><td>Стилізувати кожен тег з нуля</td><td>Дописати стилі лише для змінюваного</td></tr>
+<tr><td>DevTools</td><td>Довгий ланцюжок перекреслених правил</td><td>Чистий код, точкові зміни</td></tr>
+<tr><td>Де</td><td>Нестандартні проєкти зі складною сіткою</td><td>Більшість проєктів і фреймворків (Bootstrap, HTML5 Boilerplate)</td></tr></table></div>
+<h3 style="margin-top:12px">Правило підключення — критично важливе!</h3>
+<p><code>reset.css</code> або <code>normalize.css</code> підключається <b>ПЕРЕД</b> основним <code>style.css</code>:</p>
+<pre><code>&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Кросбраузерний сайт&lt;/title&gt;
+    &lt;!-- 1. Спочатку нормалізація або скидання --&gt;
+    &lt;link rel="stylesheet" href="css/normalize.css"&gt;
+    &lt;!-- 2. Потім власні стилі --&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;</code></pre>
+<details><summary>Запитання до класу: що буде, якщо поміняти ці два рядки місцями?</summary><p>Правила з normalize.css або reset.css перезапишуть наші авторські стилі зі style.css, і дизайн зламається.</p></details>
+<button class="btn" onclick="go(1)">Перейти до тренажера →</button></div>
+</section>
+
+<section id="s1"><div class="card"><h2>Тренажер</h2><p>4 завдання по 1 балу. Відповідай і натисни «Перевірити».</p></div><div id="tr"></div>
+<button class="btn" id="trb" onclick="chk('tr')">Перевірити</button><button class="btn g" onclick="rst('tr')">Спробувати знову</button></section>
+
+<section id="s2"><div class="card"><h2>Тест</h2><p>10 завдань різних типів, разом 8 балів. Результат можна подивитися лише після завершення.</p></div><div id="te"></div>
+<button class="btn" id="teb" onclick="chk('te')">Завершити тест</button><button class="btn g" onclick="rst('te')">Пройти знову</button></section>
+
+<section id="s3"><div class="card" id="res"></div></section>
+</main>
+<script>
+const E=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const L1='.box {\n  border-radius: 12px;\n  -webkit-border-radius: 12px;\n}',L2='.box {\n  -webkit-border-radius: 12px;\n  -moz-border-radius: 12px;\n  border-radius: 12px;\n}',L3='.box {\n  -moz-border-radius: 12px;\n  border-radius: 12px;\n  -webkit-border-radius: 12px;\n}';
+const TR=[
+{t:'single',q:'Який запис вендорних префіксів правильний?',o:[L1,L2,L3].map(x=>'<span class=c>'+E(x)+'</span>'),a:1,w:1,e:'Стандартна властивість має стояти останньою — тоді браузер, що вже підтримує стандарт, застосує саме її.'},
+{t:'single',q:'Знайди помилку в <code>&lt;head&gt;</code>:<pre><code>'+E('<link rel="stylesheet" href="css/style.css">\n<link rel="stylesheet" href="css/normalize.css">')+'</code></pre>',o:['normalize.css має підключатися перед style.css','normalize.css не можна підключати через link','Потрібен тег script замість link','Помилок немає'],a:0,w:1,e:'Інакше normalize.css перезапише авторські стилі зі style.css.'},
+{t:'match',q:'Підбери префікс до браузера чи рушія.',rows:[['Chrome, Safari, iOS-браузери (WebKit/Blink)',0],['Mozilla Firefox (Gecko)',1],['Internet Explorer',2],['Opera на рушії Presto',3]],o:['-webkit-','-moz-','-ms-','-o-'],w:1,e:'-webkit- · -moz- · -ms- · -o-'},
+{t:'match',q:'Яке рішення підходить для ситуації?',rows:[['Автоматично додати префікси за базою Can I Use',0],['Потрібен «чистий аркуш»: усі відступи й стилі скинуті',1],['<code>h1</code> лишається великим і жирним, але однаковим у всіх браузерах',2],['Браузери по-різному «виправляють» незакриті теги',3]],o:['Autoprefixer','reset.css','normalize.css','Валідатор коду'],w:1,e:'Autoprefixer · reset.css · normalize.css · валідація коду.'}];
+const H=['<meta charset="UTF-8">','<title>Кросбраузерний сайт</title>','<link rel="stylesheet" href="css/normalize.css">','<link rel="stylesheet" href="css/style.css">'];
+const TE=[
+{t:'single',q:'Який рушій використовує Mozilla Firefox?',o:['Blink','Gecko','WebKit','Presto'],a:1,w:.5,e:'Firefox працює на Gecko.'},
+{t:'single',q:'Усі браузери на iOS працюють на рушії WebKit.',o:['Правда','Неправда'],a:0,w:.5,e:'WebKit використовують Safari та всі браузери на iOS.'},
+{t:'single',q:'Де має стояти стандартна властивість без префікса?',o:['Перед усіма префіксними','Останньою після префіксних','Порядок неважливий','В окремому файлі'],a:1,w:.5,e:'Стандартний запис завжди останній.'},
+{t:'single',q:'reset.css зберігає маркери списків і розмір заголовків <code>h1</code>.',o:['Правда','Неправда'],a:1,w:.5,e:'Це робить normalize.css; reset.css усе обнуляє.'},
+{t:'multi',q:'Оберіть причини відмінностей у відображенні сайту в різних браузерах (кілька відповідей).',o:['Різні рушії рендерингу','User Agent Stylesheet — вбудовані стилі браузера','Невалідний код, який браузери «виправляють» по-різному','Швидкість інтернет-з’єднання','Колір корпусу пристрою'],a:[0,1,2],w:1,e:'Причини: рушії, стилі за замовчуванням і невалідний код.'},
+{t:'match',q:'З’єднайте рушій і браузери.',rows:[['Blink',0],['Gecko',1],['WebKit',2]],o:['Chrome, Edge, Opera','Mozilla Firefox','Safari та браузери на iOS'],w:1,e:'Blink — Chrome/Edge/Opera; Gecko — Firefox; WebKit — Safari та iOS.'},
+{t:'fill',q:'Допишіть: база даних підтримки CSS-властивостей браузерами називається Can I ____.',a:['use','can i use','caniuse'],w:1,e:'Can I Use — на її основі працює Autoprefixer.'},
+{t:'order',q:'Розташуйте рядки <code>&lt;head&gt;</code> у правильному порядку (кнопками ↑ ↓).',items:H,perm:[3,1,2,0],w:1,e:'Спочатку meta і title, потім normalize.css, останнім — style.css.'},
+{t:'match',q:'До якого файлу належить твердження?',rows:[['Автор — Ерік Мейєр',0],['Виправляє типові баги HTML5-елементів і полів форм',1],['Робить усі заголовки <code>h1–h6</code> такими, як звичайний текст',0],['Підходить для більшості проєктів і фреймворків (Bootstrap)',1]],o:['reset.css','normalize.css'],w:1,e:'reset.css — Мейєр, повне скидання; normalize.css — Галлахер, уніфікація.'},
+{t:'single',q:'Що станеться, якщо підключити normalize.css після style.css?',o:['Правила normalize.css перезапишуть авторські стилі — дизайн зламається','Нічого, порядок неважливий','Браузер проігнорує normalize.css','Сайт автоматично стане кросбраузерним'],a:0,w:1,e:'Пізніше підключене правило з рівною специфічністю перемагає.'}];
+const D={tr:{L:TR,done:0,sc:0},te:{L:TE,done:0,sc:0}};
+function build(id){const d=D[id],box=document.getElementById(id);box.innerHTML='';d.done=0;d.sc=0;
+d.L.forEach((k,i)=>{const n=id+i;let h='<div class="card task" id="'+n+'"><fieldset><div class=q><b>'+(i+1)+'.</b> '+k.q+'<span class=pt>'+k.w+' б.</span></div>';
+if(k.t=='single')k.o.forEach((o,j)=>h+='<label class=o><input type=radio name='+n+' value='+j+'>'+o+'</label>');
+if(k.t=='multi')k.o.forEach((o,j)=>h+='<label class=o><input type=checkbox name='+n+' value='+j+'>'+o+'</label>');
+if(k.t=='match')k.rows.forEach((r,j)=>h+='<div class=row><span>'+r[0]+'</span><select data-a='+r[1]+'><option value=-1>— оберіть —</option>'+k.o.map((o,m)=>'<option value='+m+'>'+o+'</option>').join('')+'</select></div>');
+if(k.t=='fill')h+='<input type=text placeholder="Ваша відповідь" autocomplete=off>';
+if(k.t=='order'){h+='<ul class=ord>'+k.perm.map(p=>'<li data-i='+p+'><code>'+E(k.items[p])+'</code><button onclick="mv(this,-1)" aria-label="Вгору">↑</button><button onclick="mv(this,1)" aria-label="Вниз">↓</button></li>').join('')+'</ul>'}
+h+='</fieldset><div class=fb hidden></div></div>';box.insertAdjacentHTML('beforeend',h)});
+document.getElementById(id+'b').disabled=false;upd()}
+function mv(b,d){const li=b.closest('li'),p=li.parentNode;if(li.closest('fieldset').disabled)return;if(d<0&&li.previousElementSibling)p.insertBefore(li,li.previousElementSibling);if(d>0&&li.nextElementSibling)p.insertBefore(li.nextElementSibling,li)}
+function ok(id,k,i){const f=document.querySelector('#'+id+i);
+if(k.t=='single'){const c=f.querySelector('input:checked');return !!c&&+c.value==k.a}
+if(k.t=='multi'){const v=[...f.querySelectorAll('input:checked')].map(x=>+x.value).sort().join();return v==k.a.join()}
+if(k.t=='match')return [...f.querySelectorAll('select')].every(s=>+s.value==+s.dataset.a);
+if(k.t=='fill'){const v=f.querySelector('input').value.trim().toLowerCase();return k.a.includes(v)}
+if(k.t=='order')return [...f.querySelectorAll('li')].every((l,j)=>+l.dataset.i==j)}
+function chk(id){const d=D[id];if(d.done)return;let s=0;
+d.L.forEach((k,i)=>{const f=document.getElementById(id+i),r=ok(id,k,i);if(r)s+=k.w;f.classList.add(r?'ok':'bad');f.querySelector('fieldset').disabled=true;const fb=f.querySelector('.fb');fb.hidden=false;fb.innerHTML=k.e});
+d.done=1;d.sc=s;document.getElementById(id+'b').disabled=true;upd();go(3)}
+function rst(id){build(id);window.scrollTo(0,0)}
+function upd(){const a=D.tr,b=D.te,r=document.getElementById('res');
+const f=x=>(Math.round(x*10)/10).toString().replace('.',',');
+if(!a.done&&!b.done){r.innerHTML='<h2>Оцінка</h2><p>Пройдіть тренажер і тест — тут з’явиться підсумок.</p>';return}
+const t=a.sc+b.sc,p=Math.round(t/12*100),lv=t>=10?'Високий рівень':t>=7?'Достатній рівень':t>=4?'Середній рівень':'Початковий рівень';
+const row=(n,d,m)=>'<tr><td>'+n+'</td><td>'+(d.done?f(d.sc)+' / '+m:'ще не пройдено')+'</td></tr>';
+r.innerHTML='<h2>Оцінка</h2><div class=tw><table><tr><th>Розділ</th><th>Бали</th></tr>'+row('Тренажер',a,4)+row('Тест',b,8)+'<tr><th>Разом</th><th>'+f(t)+' / 12</th></tr></table></div><p class=big>'+f(t)+' <small style="font-size:1rem;color:var(--mu)">із 12 балів</small></p><div class=bar><i style="width:'+p+'%"></i></div><p><b>'+lv+'</b> · '+p+'%'+((a.done&&b.done)?'':' (підсумок буде повним після обох розділів)')+'</p>'+(t<7?'<p>Повторіть розділ «Теорія» — особливо порядок запису префіксів і підключення файлів.</p>':'<p>Чудова робота!</p>')}
+const names=['Теорія','Тренажер','Тест','Оцінка'];
+const nav=document.getElementById('nav');
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>go(i);nav.appendChild(b)});
+function go(i){document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',i==j));[...nav.children].forEach((b,j)=>b.classList.toggle('on',i==j));window.scrollTo(0,0)}
+build('tr');build('te');go(0);
+</script>
+</body>
+</html>
